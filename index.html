@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Life in Weeks</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-rail" aria-labelledby="app-title">
+        <div class="brand-lockup" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="intro-copy">
+          <p class="kicker">80-year span</p>
+          <h1 id="app-title">Your Life in Weeks</h1>
+          <p>A full life, translated into small, countable squares.</p>
+        </div>
+
+        <form class="date-form" id="dateForm">
+          <label for="birthdate">Birthdate</label>
+          <div class="date-row">
+            <input id="birthdate" name="birthdate" type="date" autocomplete="bday" required>
+            <button class="icon-button" id="clearDate" type="button" title="Clear birthdate" aria-label="Clear birthdate">×</button>
+          </div>
+          <p class="form-note" id="formNote" aria-live="polite">Your date stays in this browser.</p>
+        </form>
+
+        <dl class="stats" aria-label="Life statistics">
+          <div class="stat-row">
+            <dt>Age today</dt>
+            <dd id="ageToday">—</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Weeks lived</dt>
+            <dd id="weeksLived">0</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Weeks left</dt>
+            <dd id="weeksLeft">—</dd>
+          </div>
+          <div class="stat-row">
+            <dt>Life used</dt>
+            <dd id="lifeUsed">0%</dd>
+          </div>
+        </dl>
+
+        <section class="frame-card" aria-labelledby="frame-title">
+          <p class="kicker">Frame</p>
+          <h2 id="frame-title">Next threshold</h2>
+          <p id="nextMilestone">Enter a birthdate to place the markers in time.</p>
+        </section>
+
+        <p class="memento" id="memento">Pick a date and the 80 x 52 frame becomes uncomfortably specific.</p>
+      </section>
+
+      <section class="timeline-panel" aria-labelledby="timeline-title">
+        <header class="timeline-header">
+          <div>
+            <p class="kicker">Week field</p>
+            <h2 id="timeline-title"><span id="headlineWeeks">4,160</span> weeks</h2>
+            <p class="grid-subtitle">80 rows x 52 weeks. A clean frame, no orphan row.</p>
+          </div>
+          <div class="legend" aria-label="Grid legend">
+            <span><i class="swatch swatch-lived"></i><strong>Lived</strong><small>Behind you</small></span>
+            <span><i class="swatch swatch-now"></i><strong>This week</strong><small>Where you are</small></span>
+            <span><i class="swatch swatch-milestone"></i><strong>Milestone</strong><small>Age marker</small></span>
+            <span><i class="swatch swatch-ahead"></i><strong>Ahead</strong><small>Still open</small></span>
+          </div>
+        </header>
+
+        <div class="progress-shell" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <nav class="milestone-track" id="milestoneTrack" aria-label="Life milestone markers"></nav>
+
+        <div class="grid-frame">
+          <div class="age-ruler" aria-hidden="true">
+            <span>0</span>
+            <span>20</span>
+            <span>40</span>
+            <span>60</span>
+            <span>80</span>
+          </div>
+          <div class="weeks-grid" id="weeksGrid" aria-label="An 80-year life shown as one square per week"></div>
+        </div>
+
+        <aside class="selected-week" id="selectedWeek" aria-live="polite">
+          <strong>Week details</strong>
+          <span>No week selected.</span>
+        </aside>
+      </section>
+    </main>
+
+    <div class="tooltip" id="tooltip" role="status" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
